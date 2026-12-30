@@ -40,42 +40,93 @@ app.set("trust proxy", 1);
 // Security middleware
 app.use(helmet());
 
-// CORS configuration
+// Read allowed frontend URLs from environment variables
 const allowedOrigins = [
   ...process.env.CLIENT_URL.split(","),
   ...process.env.ADMIN_URL.split(",")
 ]
-  .map((url) => url.trim())
+  .map((url) => url.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+// Allow Vercel preview deployments belonging to your projects/team
+const isAllowedVercelPreview = (origin) => {
+  try {
+    const url = new URL(origin);
 
-      console.error(`CORS blocked origin: ${origin}`);
+    if (url.protocol !== "https:") {
+      return false;
+    }
 
-      return callback(
-        new Error(`Origin ${origin} is not allowed by CORS`)
-      );
-    },
-    credentials: true,
-    methods: [
-      "GET",
-      "POST",
-      "PUT",
-      "PATCH",
-      "DELETE",
-      "OPTIONS"
-    ],
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization"
-    ]
-  })
-);
+    const hostname = url.hostname.toLowerCase();
+
+    if (!hostname.endsWith(".vercel.app")) {
+      return false;
+    }
+
+    // Your Vercel team suffix from the deployment logs
+    const teamSuffix = "-sarakam-ash-projects.vercel.app";
+
+    if (!hostname.endsWith(teamSuffix)) {
+      return false;
+    }
+
+    const projectName = hostname.slice(
+      0,
+      -teamSuffix.length
+    );
+
+    // Participant and admin project deployment prefixes
+    return (
+      projectName.startsWith("ai-build-tour-") ||
+      projectName.startsWith("admin-")
+    );
+  } catch {
+    return false;
+  }
+};
+
+// CORS configuration
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    const normalizedOrigin = origin.replace(/\/$/, "");
+
+    const isAllowed =
+      allowedOrigins.includes(normalizedOrigin) ||
+      isAllowedVercelPreview(normalizedOrigin);
+
+    if (isAllowed) {
+      return callback(null, true);
+    }
+
+    console.error("CORS blocked origin:", origin);
+
+    return callback(
+      new Error(`Origin ${origin} is not allowed by CORS`)
+    );
+  },
+
+  credentials: true,
+
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS"
+  ],
+
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization"
+  ]
+};
+
+app.use(cors(corsOptions));
 
 // Body and cookie parsing
 app.use(express.json({ limit: "10kb" }));
@@ -90,7 +141,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// API routes - No rate limiter
+// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/teams", teamRoutes);
 app.use("/api/payments", paymentRoutes);
