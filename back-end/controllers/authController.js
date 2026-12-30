@@ -3,14 +3,20 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
+// Detect production, including Render deployments
+const isProduction =
+  process.env.NODE_ENV === "production" ||
+  Boolean(process.env.RENDER_SERVICE_ID);
+
 const baseCookieOptions = () => ({
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
   maxAge: 7 * 24 * 60 * 60 * 1000,
   path: "/"
 });
 
+// Generate JWT
 const createToken = (userId) =>
   jwt.sign(
     { id: userId },
@@ -18,6 +24,7 @@ const createToken = (userId) =>
     { expiresIn: "7d" }
   );
 
+// Format user response
 const formatUser = (user) => ({
   id: user._id,
   name: user.name,
@@ -26,14 +33,17 @@ const formatUser = (user) => ({
   createdAt: user.createdAt
 });
 
+// Set separate cookies for participant and admin
 const setSessionCookie = (res, user, token) => {
   const cookieName =
-    user.role === "admin" ? "abt_admin_token" : "abt_user_token";
+    user.role === "admin"
+      ? "abt_admin_token"
+      : "abt_user_token";
 
   res.cookie(cookieName, token, baseCookieOptions());
 };
 
-// REGISTER
+// REGISTER PARTICIPANT
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -73,7 +83,9 @@ export const registerUser = async (req, res) => {
       });
     }
 
-    const existingUser = await User.findOne({ email: cleanEmail });
+    const existingUser = await User.findOne({
+      email: cleanEmail
+    });
 
     if (existingUser) {
       return res.status(409).json({
@@ -92,6 +104,7 @@ export const registerUser = async (req, res) => {
     });
 
     const token = createToken(user._id);
+
     setSessionCookie(res, user, token);
 
     return res.status(201).json({
@@ -99,19 +112,21 @@ export const registerUser = async (req, res) => {
       message: "Account created successfully.",
       user: formatUser(user)
     });
+
   } catch (error) {
     console.error("Register error:", error);
 
     return res.status(error.code === 11000 ? 409 : 500).json({
       success: false,
-      message: error.code === 11000
-        ? "Email is already registered."
-        : "Unable to create your account."
+      message:
+        error.code === 11000
+          ? "Email is already registered."
+          : "Unable to create your account."
     });
   }
 };
 
-// LOGIN - sets a separate cookie based on role
+// LOGIN
 export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -140,6 +155,7 @@ export const loginUser = async (req, res) => {
     }
 
     const token = createToken(user._id);
+
     setSessionCookie(res, user, token);
 
     return res.status(200).json({
@@ -147,6 +163,7 @@ export const loginUser = async (req, res) => {
       message: "Login successful.",
       user: formatUser(user)
     });
+
   } catch (error) {
     console.error("Login error:", error);
 
@@ -173,6 +190,7 @@ export const getMe = async (req, res) => {
       success: true,
       user: formatUser(user)
     });
+
   } catch (error) {
     console.error("Get profile error:", error);
 
@@ -196,7 +214,7 @@ export const getAdminMe = async (req, res) => {
   });
 };
 
-// UPDATE PROFILE
+// UPDATE PARTICIPANT PROFILE
 export const updateProfile = async (req, res) => {
   try {
     const { name, email } = req.body;
@@ -239,8 +257,16 @@ export const updateProfile = async (req, res) => {
 
     const user = await User.findByIdAndUpdate(
       req.user.id,
-      { $set: { name: cleanName, email: cleanEmail } },
-      { new: true, runValidators: true }
+      {
+        $set: {
+          name: cleanName,
+          email: cleanEmail
+        }
+      },
+      {
+        new: true,
+        runValidators: true
+      }
     );
 
     if (!user) {
@@ -255,21 +281,26 @@ export const updateProfile = async (req, res) => {
       message: "Profile updated successfully.",
       user: formatUser(user)
     });
+
   } catch (error) {
     console.error("Update profile error:", error);
 
     return res.status(error.code === 11000 ? 409 : 500).json({
       success: false,
-      message: error.code === 11000
-        ? "This email is already registered."
-        : "Unable to update profile."
+      message:
+        error.code === 11000
+          ? "This email is already registered."
+          : "Unable to update profile."
     });
   }
 };
 
 // PARTICIPANT LOGOUT
 export const logoutUser = async (req, res) => {
-  res.clearCookie("abt_user_token", baseCookieOptions());
+  res.clearCookie("abt_user_token", {
+    ...baseCookieOptions(),
+    maxAge: undefined
+  });
 
   return res.status(200).json({
     success: true,
@@ -279,7 +310,10 @@ export const logoutUser = async (req, res) => {
 
 // ADMIN LOGOUT
 export const logoutAdmin = async (req, res) => {
-  res.clearCookie("abt_admin_token", baseCookieOptions());
+  res.clearCookie("abt_admin_token", {
+    ...baseCookieOptions(),
+    maxAge: undefined
+  });
 
   return res.status(200).json({
     success: true,
@@ -290,7 +324,9 @@ export const logoutAdmin = async (req, res) => {
 // ADMIN: GET ALL PARTICIPANTS
 export const getAllParticipants = async (req, res) => {
   try {
-    const participants = await User.find({ role: "user" })
+    const participants = await User.find({
+      role: "user"
+    })
       .select("name email role createdAt")
       .sort({ createdAt: -1 })
       .lean();
@@ -300,6 +336,7 @@ export const getAllParticipants = async (req, res) => {
       count: participants.length,
       participants
     });
+
   } catch (error) {
     console.error("Get all participants error:", error);
 
