@@ -1,0 +1,885 @@
+
+/* =========================================
+   AI BUILD TOUR 2K27 — HERO
+   Dark Navy + Cyan Theme
+========================================= */
+
+.hero {
+  --hero-bg: #0F1827;
+  --hero-cyan: #22D4EE;
+  --hero-light: #67E8F9;
+  --hero-white: #F0F8FF;
+  --hero-muted: #9AAABD;
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 900px;
+  height: auto;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 72% 45%,
+      rgba(34, 212, 238, 0.10),
+      transparent 35%
+    ),
+    var(--hero-bg);
+}
+
+/* =========================================
+   BACKGROUND GRID
+========================================= */
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.055) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+
+  gap: 55px;
+
+  /* Space for fixed navbar and bottom ticker */
+  padding: 145px 7% 105px;
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.hero-left {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  color: var(--hero-light);
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.hero-eyebrow > span:not(.hero-status-dot) {
+  color: #718398;
+}
+
+.hero-status-dot,
+.hero-location-dot {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--hero-cyan);
+  box-shadow: 0 0 12px var(--hero-cyan);
+}
+
+/* Main heading */
+
+.hero-title {
+  margin-top: 28px;
+
+  color: var(--hero-white);
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(72px, 7.8vw, 112px);
+  font-weight: 700;
+
+  line-height: 0.9;
+  letter-spacing: -6px;
+}
+
+.hero-title span {
+  display: inline-block;
+  margin-top: 8px;
+
+  background: linear-gradient(
+    110deg,
+    #22D4EE,
+    #67E8F9,
+    #22AFCF
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tagline */
+
+.hero-tagline {
+  margin-top: 30px;
+
+  color: var(--hero-white);
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.hero-tagline span {
+  color: var(--hero-cyan);
+}
+
+/* Description */
+
+.hero-description {
+  max-width: 540px;
+  margin-top: 15px;
+
+  color: var(--hero-muted);
+
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 15px;
+  margin-top: 27px;
+}
+
+.hero-primary-btn,
+.hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 48px;
+  padding: 0 23px;
+
+  border-radius: 50px;
+  text-decoration: none;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
+}
+
+.hero-primary-btn {
+  color: #071827;
+
+  background: linear-gradient(
+    110deg,
+    #22D4EE,
+    #67E8F9
+  );
+
+  box-shadow: 0 5px 25px rgba(34, 212, 238, 0.2);
+}
+
+.hero-primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(34, 212, 238, 0.35);
+}
+
+.hero-secondary-btn {
+  color: var(--hero-white);
+
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 24, 39, 0.65);
+}
+
+.hero-secondary-btn:hover {
+  color: var(--hero-cyan);
+  border-color: var(--hero-cyan);
+}
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.hero-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 105px));
+
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-width: 0;
+  min-height: 76px;
+
+  background: rgba(7, 18, 31, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.17);
+  border-radius: 12px;
+}
+
+.countdown-box strong {
+  color: var(--hero-white);
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.countdown-box span {
+  color: #8293A8;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   RIGHT SIDE — 3D SCENE
+========================================= */
+
+.hero-right {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 20px;
+}
+
+.hero-scene-glow {
+  position: absolute;
+
+  width: 75%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: rgba(34, 212, 238, 0.19);
+  filter: blur(85px);
+
+  pointer-events: none;
+}
+
+/* Circular scene frame */
+
+.hero-scene-circle {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 470px);
+  aspect-ratio: 1;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  background: #102B3A;
+  border: 1px solid rgba(103, 232, 249, 0.55);
+
+  box-shadow:
+    0 0 0 9px rgba(34, 212, 238, 0.035),
+    0 0 55px rgba(34, 212, 238, 0.18),
+    0 0 110px rgba(34, 212, 238, 0.12);
+}
+
+/* Three.js canvas */
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.hero-scene canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Location label */
+
+.hero-location-tag {
+  position: absolute;
+  z-index: 2;
+
+  left: 50%;
+  bottom: 16%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 10px 15px;
+
+  white-space: nowrap;
+
+  color: var(--hero-white);
+
+  background: rgba(7, 18, 31, 0.92);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  border-radius: 30px;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.hero-location-dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* Caption */
+
+.hero-scene-caption {
+  position: absolute;
+
+  bottom: -22px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #718398;
+
+  white-space: nowrap;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   BOTTOM TICKER
+========================================= */
+
+.hero-ticker {
+  position: absolute;
+  z-index: 4;
+
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+
+  height: 45px;
+  overflow: hidden;
+
+  background: rgba(7, 18, 31, 0.85);
+
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  border-left: 1px solid rgba(148, 163, 184, 0.1);
+  border-right: 1px solid rgba(148, 163, 184, 0.1);
+
+  border-radius: 12px 12px 0 0;
+}
+
+.hero-ticker-track {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+
+  animation: heroTicker 30s linear infinite;
+}
+
+.hero-ticker-track span {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding-right: 15px;
+
+  color: var(--hero-muted);
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  white-space: nowrap;
+}
+
+.hero-ticker-track i {
+  flex-shrink: 0;
+
+  width: 6px;
+  height: 6px;
+
+  background: var(--hero-cyan);
+  border-radius: 50%;
+}
+
+.hero-ticker-track b {
+  color: var(--hero-cyan);
+}
+
+@keyframes heroTicker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   TABLET
+   601px — 1000px
+========================================= */
+
+@media (min-width: 601px) and (max-width: 1000px) {
+
+  .hero {
+    min-height: 850px;
+  }
+
+  .hero-container {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+
+    gap: 25px;
+
+    padding: 135px 5% 100px;
+  }
+
+  .hero-title {
+    font-size: clamp(58px, 7.5vw, 82px);
+    letter-spacing: -4px;
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+  }
+
+  .hero-primary-btn,
+  .hero-secondary-btn {
+    min-height: 43px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+
+  .hero-countdown {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .countdown-box {
+    min-height: 65px;
+  }
+
+  .countdown-box strong {
+    font-size: 20px;
+  }
+
+  .hero-right {
+    padding: 8px;
+  }
+
+  .hero-scene-circle {
+    width: min(100%, 370px);
+  }
+
+  .hero-location-tag {
+    font-size: 7px;
+    padding: 8px 10px;
+  }
+
+  .hero-ticker {
+    left: 5%;
+    right: 5%;
+  }
+}
+
+/* =========================================
+   MOBILE
+   600px AND BELOW
+   Text left, 3D scene right
+========================================= */
+
+@media (max-width: 600px) {
+
+  .hero {
+    display: block;
+
+    min-height: 100svh;
+    height: auto;
+
+    padding-bottom: 55px;
+  }
+
+  .hero-grid-bg {
+    background-size: 45px 45px;
+  }
+
+  .hero-container {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    max-width: 100%;
+
+    padding: 120px 4% 80px;
+  }
+
+  /* Text column */
+
+  .hero-left {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .hero-eyebrow {
+    justify-content: flex-start;
+    gap: 5px;
+
+    font-size: 7px;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+  }
+
+  .hero-status-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .hero-title {
+    margin-top: 17px;
+
+    font-size: clamp(35px, 9vw, 52px);
+    line-height: 0.96;
+
+    letter-spacing: -2.5px;
+  }
+
+  .hero-title span {
+    margin-top: 5px;
+  }
+
+  .hero-tagline {
+    margin-top: 16px;
+
+    font-size: clamp(10px, 2.8vw, 13px);
+    line-height: 1.45;
+  }
+
+  .hero-description {
+    margin-top: 10px;
+
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  /* Buttons */
+
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 8px;
+    margin-top: 17px;
+  }
+
+  .hero-primary-btn,
+  .hero-secondary-btn {
+    min-height: 34px;
+    padding: 0 11px;
+
+    gap: 6px;
+
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  /* Countdown */
+
+  .hero-countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .countdown-box {
+    min-height: 46px;
+    gap: 3px;
+
+    border-radius: 8px;
+  }
+
+  .countdown-box strong {
+    font-size: 16px;
+  }
+
+  .countdown-box span {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+
+  /* 3D scene column */
+
+  .hero-right {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+  }
+
+  .hero-scene-glow {
+    width: 90%;
+    filter: blur(45px);
+  }
+
+  .hero-scene-circle {
+    width: 100%;
+    max-width: 300px;
+
+    flex-shrink: 0;
+
+    box-shadow:
+      0 0 0 5px rgba(34, 212, 238, 0.035),
+      0 0 30px rgba(34, 212, 238, 0.18),
+      0 0 60px rgba(34, 212, 238, 0.12);
+  }
+
+  .hero-location-tag {
+    bottom: 15%;
+
+    gap: 4px;
+    padding: 6px 8px;
+
+    font-size: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-location-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .hero-scene-caption {
+    bottom: -17px;
+
+    font-size: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Ticker */
+
+  .hero-ticker {
+    left: 4%;
+    right: 4%;
+
+    height: 35px;
+  }
+
+  .hero-ticker-track span {
+    font-size: 8px;
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+   400px AND BELOW
+========================================= */
+
+@media (max-width: 400px) {
+
+  .hero-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+
+    gap: 7px;
+
+    padding: 115px 3% 75px;
+  }
+
+  .hero-title {
+    font-size: clamp(32px, 8.8vw, 38px);
+    letter-spacing: -2px;
+  }
+
+  .hero-eyebrow {
+    font-size: 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .hero-tagline {
+    font-size: 10px;
+  }
+
+  .hero-description {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .hero-primary-btn,
+  .hero-secondary-btn {
+    min-height: 31px;
+    padding: 0 9px;
+    font-size: 8px;
+  }
+
+  .hero-countdown {
+    gap: 4px;
+  }
+
+  .countdown-box {
+    min-height: 42px;
+  }
+
+  .countdown-box strong {
+    font-size: 14px;
+  }
+
+  .countdown-box span {
+    font-size: 5px;
+  }
+
+  .hero-location-tag {
+    gap: 3px;
+    padding: 5px 6px;
+
+    font-size: 5px;
+    letter-spacing: 0;
+  }
+
+  .hero-scene-caption {
+    font-size: 5px;
+    letter-spacing: 0;
+  }
+}
+
+/* =========================================
+   VERY SMALL SCREENS
+   340px AND BELOW
+========================================= */
+
+@media (max-width: 340px) {
+
+  .hero-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+
+    gap: 5px;
+
+    padding-left: 2%;
+    padding-right: 2%;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .hero-description {
+    font-size: 8px;
+  }
+
+  .hero-tagline {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-ticker-track {
+    animation: none;
+  }
+
+  .hero-primary-btn,
+  .hero-secondary-btn {
+    transition: none;
+  }
+}

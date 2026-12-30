@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* BRAND COLORS */
+  --primary: #22D4EE;
+  --primary-hover: #16BBD6;
+  --primary-light: #67E8F9;
+
+  /* BACKGROUNDS */
+  --bg: #0F1827;
+  --bg-secondary: #111D2D;
+  --bg-tertiary: #172438;
+  --bg-card: #142033;
+
+  /* TEXT */
+  --white: #F0F8FF;
+  --text-primary: #F0F8FF;
+  --text-secondary: #AAB7C8;
+  --muted: #78879A;
+
+  /* BORDERS */
+  --line: rgba(148, 163, 184, 0.15);
+  --border-hover: rgba(34, 212, 238, 0.4);
+
+  /* GRADIENTS */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #22D4EE,
+    #67E8F9
+  );
+
+  --gradient-dark: linear-gradient(
+    135deg,
+    #0F1827,
+    #172438
+  );
+
+  /* EFFECTS */
+  --cyan-glow: 0 0 25px rgba(34, 212, 238, 0.2);
+  --card-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+
+  /* FONTS */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* RADIUS */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* TYPOGRAPHY */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--white);
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* COMMON UTILITIES */
+
+.container {
+  width: min(90%, 1400px);
+  margin-inline: auto;
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-label {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* BUTTONS */
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: var(--gradient-primary);
+  color: #071827;
+
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cyan-glow);
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: var(--white);
+
+  transition: 0.3s ease;
+}
+
+.secondary-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* CARDS */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+}
+
+/* SELECTION */
+
+::selection {
+  background: var(--primary);
+  color: #071827;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #35465C;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================
+   SCHEDULE & TOUR SECTION SEPARATORS
+========================================= */
+
+#schedule,
+#tour {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Top and bottom section borders */
+#schedule::before,
+#schedule::after,
+#tour::before,
+#tour::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  pointer-events: none;
+  z-index: 5;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 212, 238, 0.12) 12%,
+    rgba(34, 212, 238, 0.45) 50%,
+    rgba(34, 212, 238, 0.12) 88%,
+    transparent 100%
+  );
+}
+
+#schedule::before,
+#tour::before {
+  top: 0;
+}
+
+#schedule::after,
+#tour::after {
+  bottom: 0;
+}
+
+/* Subtle glow around the separator */
+#schedule::after,
+#tour::after {
+  box-shadow: 0 0 12px rgba(34, 212, 238, 0.08);
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  #schedule::before,
+  #schedule::after,
+  #tour::before,
+  #tour::after {
+    left: 5%;
+    right: 5%;
+  }
+}

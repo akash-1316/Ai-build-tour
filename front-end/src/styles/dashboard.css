@@ -1,0 +1,373 @@
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #071827;
+  color: #f0f8ff;
+  font-family: "Inter", sans-serif;
+}
+
+.dashboard-header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  background: #0f1827;
+}
+
+.dashboard-brand {
+  color: #f0f8ff;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 16px;
+}
+
+.dashboard-brand span {
+  color: #22d4ee;
+}
+
+.dashboard-logout {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f0f8ff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dashboard-logout:hover {
+  border-color: #22d4ee;
+  color: #22d4ee;
+}
+
+.dashboard-container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 65px 24px;
+}
+
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.dashboard-eyebrow {
+  color: #22d4ee;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.dashboard-welcome h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 12px 0;
+}
+
+.dashboard-welcome p {
+  color: #9aaabc;
+  line-height: 1.7;
+}
+
+.dashboard-user-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  color: #22d4ee;
+  background: rgba(34, 212, 238, 0.1);
+  border: 1px solid rgba(34, 212, 238, 0.3);
+  border-radius: 16px;
+}
+
+.dashboard-profile,
+.dashboard-team {
+  background: #0f1827;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 25px;
+}
+
+.dashboard-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #22d4ee;
+  margin-bottom: 25px;
+}
+
+.dashboard-section-title h2 {
+  color: #f0f8ff;
+  font-size: 18px;
+  margin: 0;
+}
+
+.dashboard-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.dashboard-info-grid span,
+.dashboard-label {
+  color: #78879a;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-info-grid p {
+  color: #f0f8ff;
+  font-size: 14px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-empty {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.dashboard-empty-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: auto auto 20px;
+  color: #22d4ee;
+  background: rgba(34, 212, 238, 0.1);
+  border-radius: 16px;
+}
+
+.dashboard-empty h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.dashboard-empty > p {
+  color: #9aaabc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.dashboard-create-btn {
+  margin: 25px auto 15px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #22d4ee;
+  border: none;
+  border-radius: 8px;
+  color: #071827;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-create-btn:hover {
+  background: #67e8f9;
+}
+
+.dashboard-team-limit {
+  font-size: 12px !important;
+}
+
+.dashboard-loading,
+.dashboard-error {
+  text-align: center;
+  padding: 25px;
+  color: #9aaabc;
+}
+
+.dashboard-error {
+  color: #ff8c8c;
+}
+
+.dashboard-team-card {
+  border: 1px solid rgba(34, 212, 238, 0.2);
+  border-radius: 12px;
+  padding: 23px;
+}
+
+.dashboard-team-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.dashboard-team-top h3 {
+  font-size: 25px;
+  margin: 9px 0;
+}
+
+.dashboard-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #67e8a5;
+  font-size: 12px;
+}
+
+.dashboard-team-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 20px 0;
+  color: #9aaabc;
+  font-size: 13px;
+}
+
+.dashboard-team-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-members {
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  padding-top: 20px;
+}
+
+.dashboard-members h4 {
+  margin-bottom: 15px;
+}
+
+.dashboard-member {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.dashboard-member-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: rgba(34, 212, 238, 0.12);
+  color: #22d4ee;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.dashboard-member-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-member-details strong {
+  font-size: 14px;
+}
+
+.dashboard-member-details span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #899bad;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-leader-tag {
+  color: #22d4ee;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    padding: 0 20px;
+  }
+
+  .dashboard-container {
+    padding: 40px 16px;
+  }
+
+  .dashboard-welcome {
+    align-items: flex-start;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 29px;
+  }
+
+  .dashboard-user-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .dashboard-profile,
+  .dashboard-team {
+    padding: 20px;
+  }
+
+  .dashboard-info-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .dashboard-team-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-member {
+    align-items: flex-start;
+  }
+
+  .dashboard-leader-tag {
+    font-size: 10px;
+  }
+}
+
+/* DASHBOARD HEADER ACTIONS */
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1px solid rgba(34, 212, 238, 0.35);
+  border-radius: 9px;
+  color: #67e8f9;
+  background: rgba(34, 212, 238, 0.07);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.dashboard-profile-btn:hover {
+  background: rgba(34, 212, 238, 0.15);
+  border-color: #22d4ee;
+}
+
+@media (max-width: 480px) {
+  .dashboard-header-actions {
+    gap: 7px;
+  }
+
+  .dashboard-profile-btn,
+  .dashboard-logout {
+    padding: 9px 10px;
+    font-size: 11px;
+    gap: 5px;
+  }
+}

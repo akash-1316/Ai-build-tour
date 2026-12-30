@@ -1,0 +1,279 @@
+
+.team-page {
+  min-height: 100vh;
+  padding: 45px 20px 70px;
+  background: #071827;
+  color: #f0f8ff;
+  font-family: "Inter", sans-serif;
+}
+
+.team-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.team-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: #aab7c8;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.team-back:hover {
+  color: #22d4ee;
+}
+
+.team-heading {
+  text-align: center;
+  margin: 45px 0 35px;
+}
+
+.team-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  color: #22d4ee;
+  background: rgba(34, 212, 238, 0.1);
+  border: 1px solid rgba(34, 212, 238, 0.25);
+  border-radius: 17px;
+}
+
+.team-eyebrow {
+  color: #22d4ee;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.team-heading h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.team-heading > p:last-child {
+  color: #9aaabc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.team-form {
+  padding: 35px;
+  background: #0f1827;
+  border: 1px solid rgba(148, 163, 184, 0.17);
+  border-radius: 16px;
+}
+
+.team-field {
+  margin-bottom: 35px;
+}
+
+.team-field label {
+  display: block;
+  margin-bottom: 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.team-field input,
+.team-member-card input {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 15px;
+  color: #f0f8ff;
+  background: #071827;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.3s ease;
+}
+
+.team-field input:focus,
+.team-member-card input:focus {
+  border-color: #22d4ee;
+}
+
+.team-field input::placeholder,
+.team-member-card input::placeholder {
+  color: #78879a;
+}
+
+.team-section {
+  margin-bottom: 32px;
+}
+
+.team-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.team-section-heading h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.team-section-heading span {
+  color: #22d4ee;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.team-member-card {
+  padding: 20px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(7, 24, 39, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+}
+
+.leader-card {
+  border-color: rgba(34, 212, 238, 0.25);
+}
+
+.team-member-card input:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.team-member-card > p {
+  margin: 0;
+  color: #22d4ee;
+  font-size: 11px;
+}
+
+.team-member-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.team-member-top h3 {
+  font-size: 14px;
+}
+
+.team-remove {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #ff8585;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.15);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.team-remove:hover {
+  background: rgba(255, 80, 80, 0.18);
+}
+
+.team-add-btn {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #22d4ee;
+  background: rgba(34, 212, 238, 0.05);
+  border: 1px dashed rgba(34, 212, 238, 0.4);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.team-add-btn:hover {
+  background: rgba(34, 212, 238, 0.12);
+}
+
+.team-hint {
+  margin-top: 13px;
+  color: #78879a;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.team-error {
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  color: #ff9999;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.2);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.team-submit {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  color: #071827;
+  background: #22d4ee;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.team-submit:hover:not(:disabled) {
+  background: #67e8f9;
+  transform: translateY(-2px);
+}
+
+.team-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .team-page {
+    padding: 25px 15px 45px;
+  }
+
+  .team-heading {
+    margin: 35px 0 25px;
+  }
+
+  .team-form {
+    padding: 22px 17px;
+  }
+
+  .team-section-heading h2 {
+    font-size: 15px;
+  }
+
+  .team-member-card {
+    padding: 15px;
+  }
+
+  .team-heading h1 {
+    font-size: 30px;
+  }
+}
